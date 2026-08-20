@@ -13,4 +13,28 @@
 					{ src: 'node_modules/reveal.js/plugin/notes/notes.js', async: true }
 				]
 			});
+
+
+			// Auto-save: persist the current slide position and resume from
+			// it when the page is reloaded or visited again.
+			var STORAGE_KEY = "slideshow-progress";
+
+			Reveal.addEventListener("slidechanged", function () {
+				try {
+					localStorage.setItem(STORAGE_KEY, JSON.stringify(Reveal.getIndices()));
+				} catch (e) {
+					// localStorage may be unavailable (e.g. private browsing)
+				}
+			});
+			Reveal.addEventListener("ready", function () {
+				try {
+					var saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+					if (saved && typeof saved.h === "number") {
+						Reveal.slide(saved.h, saved.v, saved.f);
+					}
+				} catch (e) {
+					// localStorage may be unavailable (e.g. private browsing)
+				}
+			});
+
 		</script>
